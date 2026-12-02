@@ -9,8 +9,26 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home · Pablo ODB</title>
 <link rel="stylesheet" href="/portfolio.css?v=a7e7c03c8e">
+<style>
+body.home-portrait::before { content: none; }
+.home-portrait-background {
+  position: fixed;
+  inset: -10px;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(3px);
+}
+.home-portrait-background img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.home-portrait-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #19080375, #0d0404b5 65%, #1104038f);
+}
+</style>
 </head>
-<body>
+<body class="home-portrait">
+<div class="home-portrait-background" aria-hidden="true"><img src="/images-470.webp" alt="" fetchpriority="high"></div>
 <header><a class="logo" href="/">PABLO ODB</a><nav aria-label="Main navigation"><a href="/" aria-current=page>Home</a><a href="/me-and-my-work/">About me</a><a href="/collaborations/">My Work</a><a href="/events/">Events</a><a href="/contact/">Contact</a></nav></header>
 <main><section class="hero">
 <p class="script">Portfolio of</p><h1>Pablo ODB</h1>
