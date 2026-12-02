@@ -20,12 +20,13 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -10px;
   z-index: -1;
+  filter: blur(3px);
   pointer-events: none;
   background:
     linear-gradient(180deg, #19080375, #0d0404b5 65%, #1104038f),
-    url("/artwork-studio-blurred.webp?v=3") center / cover no-repeat;
+    url("/images-470.webp") center / cover no-repeat;
 }
 a { color: inherit; }
 a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -157,3 +158,19 @@ address a { margin-top: .25rem; }
 .social-links .button::after { content: none; }
 
 .social-links svg { pointer-events: none; }
+
+.event-photo-crop {
+  width: min(100%, 13.5rem);
+  aspect-ratio: 600 / 1070;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.event-photo-crop img:only-child {
+  width: 100%;
+  max-height: none;
+  border-radius: 0;
+  transform: translateY(-8.85%);
+}
+@media (max-width: 430px) {
+  .event-photo-crop { width: calc(50% - .5rem); }
+}
